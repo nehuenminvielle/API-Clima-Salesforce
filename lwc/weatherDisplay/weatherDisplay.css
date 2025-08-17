@@ -1,0 +1,63 @@
+/* HEADER */
+.wx-header{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr)) auto;
+  gap:.75rem; align-items:center;
+}
+.wx-metric{
+  background:#f5f7f9;
+  border-radius:.5rem;
+  padding:.5rem .75rem;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.03);
+}
+.wx-label{ display:block; font-size:.70rem; color:#576574; }
+.wx-value{ font-weight:700; font-size:1.1rem; }
+.wx-actions{ justify-self:end; }
+
+/* Gráfico */
+.wx-chart{ min-height:360px; }
+.chart-wrap{
+  width:100%;
+  height:340px;                  /* altura estable del lienzo */
+  background:#fff;
+  border-radius:.5rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.chart{ width:100%; height:100%; }
+
+/* Estados */
+.skeleton{
+  height:260px; border-radius:.5rem;
+  background: repeating-linear-gradient(
+    90deg, #f3f3f3, #f3f3f3 10px, #e9e9e9 10px, #e9e9e9 20px
+  );
+}
+.wx-error{
+  padding:.5rem; border-radius:.5rem; background:#fdecea;
+  border:1px solid #f5c6cb;
+}
+.wx-empty{
+  padding:1rem; text-align:center; color:#69717a;
+  border:1px dashed #e1e4e8; border-radius:.5rem; background:#fafbfc;
+}
+
+/* Lista horaria (24h) */
+.wx-list{ display:grid; gap:.25rem; }
+.wx-item{
+  display:grid; grid-template-columns: 80px repeat(3, max-content);
+  gap:.5rem; align-items:center; border-bottom:1px solid #eee; padding:.25rem 0;
+}
+.wx-time{ font-weight:600; color:#576574; }
+.wx-chip{
+  padding:.1rem .4rem; border-radius:.4rem; font-size:.75rem; font-weight:600;
+  background:#f1f2f6; line-height:1.6;
+}
+.wx-chip.temp{ background:#eaf5ff; }
+.wx-chip.hum{ background:#eefaf0; }
+.wx-chip.precip{ background:#fdf2e9; }
+
+/* Responsive */
+@media (max-width: 520px){
+  .wx-header{ grid-template-columns: 1fr 1fr; }
+  .wx-actions{ grid-column: 1 / -1; justify-self: start; }
+}

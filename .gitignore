@@ -1,0 +1,29 @@
+# Salesforce DX / SF CLI
+.sfdx/
+.sf/
+.localdevserver/
+coverage/
+logs/
+
+# Credenciales / cachés locales
+.log
+.tmp
+.DS_Store
+Thumbs.db
+
+# VSCodium/VSCode
+.vscode/
+
+# Node (si usás npm para tooling)
+node_modules/
+package-lock.json
+yarn.lock
+
+# OS
+.idea/
+.iml
+
+# Zip/Build artefacts
+.zip
+
+

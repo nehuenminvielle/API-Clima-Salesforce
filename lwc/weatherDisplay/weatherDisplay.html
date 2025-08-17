@@ -1,0 +1,79 @@
+<template>
+  <lightning-card title="Clima en Buenos Aires" icon-name="utility:forecast">
+    <!-- Header con métricas -->
+    <div class="wx-header slds-p-around_medium" role="group" aria-label="Resumen del clima">
+      <div class="wx-metric" aria-live="polite">
+        <span class="wx-label">Ahora</span>
+        <span class="wx-value">{currentTemp}°{unitSymbol}</span>
+      </div>
+      <div class="wx-metric" aria-live="polite">
+        <span class="wx-label">Humedad</span>
+        <span class="wx-value">{currentHumidity}%</span>
+      </div>
+      <div class="wx-metric" aria-live="polite">
+        <span class="wx-label">Lluvia (máx. 24h)</span>
+        <span class="wx-value">{maxPrecip}%</span>
+      </div>
+
+      <div class="wx-actions">
+        <lightning-button-group>
+          <lightning-button
+            label="°C"
+            variant={isMetricVariantC}
+            onclick={setMetric}
+            disabled={loading}>
+          </lightning-button>
+          <lightning-button
+            label="°F"
+            variant={isMetricVariantF}
+            onclick={setImperial}
+            disabled={loading}>
+          </lightning-button>
+        </lightning-button-group>
+      </div>
+    </div>
+
+    <!-- Gráfico -->
+    <div class="wx-chart slds-p-horizontal_medium slds-p-bottom_medium">
+      <template if:true={loading}>
+        <div class="skeleton" aria-live="polite">Cargando clima…</div>
+      </template>
+
+      <template if:true={error}>
+        <div class="wx-error slds-text-color_error" role="alert">{error}</div>
+      </template>
+
+      <template if:false={loading}>
+        <!-- Canvas SIEMPRE presente (el JS dibuja cuando hay datos) -->
+        <div class="chart-wrap">
+          <canvas class="chart" lwc:dom="manual"></canvas>
+        </div>
+
+        <!-- Aviso cuando no hay puntos para graficar -->
+        <template if:true={noPoints}>
+          <div class="wx-empty">Sin datos para mostrar.</div>
+        </template>
+      </template>
+    </div>
+
+    <!-- Lista (24h) -->
+    <div class="wx-list slds-p-horizontal_medium slds-p-bottom_small">
+      <template for:each={hourlyData24} for:item="h">
+        <div key={h.time} class="wx-item">
+          <span class="wx-time">{h.timeLabel}</span>
+          <span class="wx-chip temp" title="Temperatura">{h.temperature}°{unitSymbol}</span>
+          <span class="wx-chip hum"  title="Humedad">{h.humidity}%</span>
+          <span class="wx-chip precip" title="Prob. lluvia">{h.precip}%</span>
+        </div>
+      </template>
+    </div>
+
+    <div class="wx-footer slds-p-horizontal_medium slds-p-bottom_small slds-text-color_weak slds-text-body_small">
+      Última actualización:
+      <lightning-formatted-date-time
+        value={lastUpdated}
+        year="numeric" month="2-digit" day="2-digit" hour="2-digit" minute="2-digit">
+      </lightning-formatted-date-time>
+    </div>
+  </lightning-card>
+</template>
